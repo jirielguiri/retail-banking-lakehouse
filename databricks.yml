@@ -15,7 +15,7 @@ variables:
     default: /Volumes/retail_banking_dw/bronze/landing
   warehouse_id:
     description: SQL Warehouse ID for UC governance and validation SQL tasks
-    default: "REPLACE_WITH_SQL_WAREHOUSE_ID"
+    default: "bfe929590485b2ad"
   alert_email:
     description: Data engineering on-call email for job failure notifications
     default: "data-engineering-alerts@example.com"
@@ -26,9 +26,8 @@ resources:
     retail_banking_bronze_silver_sdp:
       name: "[${bundle.target}] Retail Banking Bronze-to-Silver SDP"
       catalog: ${var.catalog_name}
-      target: silver
+      schema: silver
       serverless: true
-      continuous: false
       channel: CURRENT
       libraries:
         - file:
@@ -131,10 +130,12 @@ targets:
     default: true
     variables:
       catalog_name: retail_banking_dw
-      warehouse_id: "REPLACE_WITH_SQL_WAREHOUSE_ID"
-
+      warehouse_id: "bfe929590485b2ad"
+    workspace:
+      host: https://dbc-290724d8-1d0f.cloud.databricks.com
   prod:
     mode: production
     variables:
       catalog_name: retail_banking_dw_prod
       warehouse_id: "REPLACE_WITH_PROD_SQL_WAREHOUSE_ID"
+      
